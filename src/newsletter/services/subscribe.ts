@@ -3,7 +3,7 @@ import { supabase } from '../../supabase';
 const CODE_ERROR= '23505'
 
 export const saveNewsletterEmail = async (email: string) => {
-    const { data, error } = await supabase.from('newsletter').insert([{ email }]);
+    const { error } = await supabase.from('newsletter').insert([{ email }]);
     if(error?.code === CODE_ERROR){
         return { duplicate:true, success: true, error: { message: 'Email already subscribed.' } };
     }
